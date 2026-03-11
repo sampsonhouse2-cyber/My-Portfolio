@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam House</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0c0f14;
+  --card: #131820;
+  --border: rgba(255,255,255,0.07);
+  --text: #eef0f4;
+  --muted: #7a8799;
+  --accent: #e8612a;
+  --accent2: #3ecfb2;
+  --accent3: #f5c842;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* subtle grid bg */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 4rem;
+  background: rgba(12,15,20,0.7);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-name {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+.nav-name span { color: var(--accent); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 8rem 4rem 4rem;
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 4rem;
+}
+
+.hero-left { flex: 1; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(232,97,42,0.1);
+  border: 1px solid rgba(232,97,42,0.25);
+  border-radius: 100px;
+  padding: 0.35rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.8rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.hero-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+.hero-title .accent { color: var(--accent); }
+
+.hero-desc {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--muted);
+  max-width: 480px;
+  margin-bottom: 2.5rem;
+}
+.hero-desc strong { color: var(--text); font-weight: 500; }
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+.tag {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.45rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: all 0.2s;
+  cursor: default;
+}
+.tag:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* hero right: visual card stack */
+.hero-right {
+  flex: 0 0 340px;
+  position: relative;
+  height: 420px;
+}
+
+.hcard {
+  position: absolute;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.6rem;
+  width: 240px;
+  transition: transform 0.3s;
+}
+.hcard:hover { transform: translateY(-4px); }
+
+.hcard-icon {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+.hcard-label {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.3rem;
+}
+.hcard-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.hcard:nth-child(1) { top: 0; left: 60px; transform: rotate(2deg); }
+.hcard:nth-child(2) { top: 110px; left: 0; transform: rotate(-2.5deg); }
+.hcard:nth-child(3) { top: 220px; left: 70px; transform: rotate(1.5deg); }
+.hcard:nth-child(1):hover { transform: rotate(2deg) translateY(-4px); }
+.hcard:nth-child(2):hover { transform: rotate(-2.5deg) translateY(-4px); }
+.hcard:nth-child(3):hover { transform: rotate(1.5deg) translateY(-4px); }
+
+/* accent lines on cards */
+.hcard::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 50%;
+  border-radius: 20px 0 0 0;
+  background: var(--c, var(--accent));
+}
+
+/* ── DIVIDER ── */
+.divider {
+  position: relative;
+  z-index: 1;
+  border: none;
+  border-top: 1px solid var(--border);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── SECTIONS ── */
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.section-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+.section-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 3rem;
+  line-height: 1.1;
+}
+
+/* ── ABOUT ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+.about-body p {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--muted);
+  margin-bottom: 1.4rem;
+}
+.about-body p:last-child { margin-bottom: 0; }
+.about-body strong { color: var(--text); font-weight: 500; }
+.about-body em { color: var(--accent); font-style: normal; }
+
+/* photo placeholder with graphic */
+.photo-frame {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+  aspect-ratio: 3/4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photo-frame svg { width: 100%; height: 100%; }
+.photo-overlay {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 1.2rem;
+  right: 1.2rem;
+  background: rgba(12,15,20,0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.photo-overlay-dot {
+  width: 8px; height: 8px;
+  background: var(--accent2);
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: pulse 2s infinite;
+}
+.photo-overlay-text { font-size: 0.82rem; font-weight: 500; }
+.photo-overlay-sub { font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }
+
+/* ── CARDS GRID ── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.card:hover {
+  border-color: rgba(232,97,42,0.3);
+  transform: translateY(-3px);
+}
+.card-accent-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 20px 20px 0 0;
+}
+.card-num {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+.card-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 0.6rem;
+}
+.card-text {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+/* card SVG illustration area */
+.card-illo {
+  margin-top: 1.5rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+}
+
+/* ── STATS BAR ── */
+.stats-bar {
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
+}
+.stats-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 4rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.stat {
+  padding: 1rem 2rem;
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+.stat:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 2.8rem;
+  line-height: 1;
+  display: block;
+}
+.stat-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.4rem;
+  display: block;
+  font-weight: 500;
+}
+
+/* ── TIMELINE ── */
+.timeline { position: relative; padding-left: 1.5rem; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 8px; bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+.titem {
+  position: relative;
+  padding: 0 0 3rem 2rem;
+}
+.titem::before {
+  content: '';
+  position: absolute;
+  left: -5px; top: 8px;
+  width: 10px; height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(232,97,42,0.15);
+}
+.titem-year {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+.titem-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+.titem-text {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 500px;
+}
+
+/* ── FOOTER ── */
+footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+footer span { color: var(--accent); }
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.on { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .hero { flex-direction: column; padding: 7rem 2rem 3rem; }
+  .hero-right { display: none; }
+  .about-grid { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  nav { padding: 1.2rem 2rem; }
+  .nav-links { display: none; }
+  .section { padding: 4rem 2rem; }
+  .stats-inner { grid-template-columns: repeat(2,1fr); }
+  .stat { border-right: none; border-bottom: 1px solid var(--border); }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-name">Sam <span>House</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#life">What I Do</a></li>
+    <li><a href="#timeline">Journey</a></li>
+    <li><a href="#projects">Projects</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">William Paterson University · Wayne, NJ</div>
+    <h1 class="hero-title">
+      <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:300; font-size:0.45em; letter-spacing:0.15em; text-transform:uppercase; display:block; color:var(--muted); margin-bottom:0.3em;">Welcome, I'm</span>
+      <span class="accent" style="font-family:'Playfair Display',serif;">Sam House</span>
+    </h1>
+    <p class="hero-desc">
+      Student. Firefighter. Gym-goer. Holder of <strong>two jobs</strong> somehow.
+      I stay busy — and honestly, I wouldn't have it any other way.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">🎓 WPU Student</span>
+      <span class="tag">🚒 Firefighter</span>
+      <span class="tag">💪 Gym Life</span>
+      <span class="tag">💼 ×2 Jobs</span>
+      <span class="tag">📍 Wayne, NJ</span>
+    </div>
+  </div>
+
+  <!-- Floating info cards -->
+  <div class="hero-right">
+    <div class="hcard" style="--c: var(--accent);">
+      <span class="hcard-icon">🎓</span>
+      <div class="hcard-label">WPU Student</div>
+      <div class="hcard-sub">William Paterson University, Wayne NJ</div>
+    </div>
+    <div class="hcard" style="--c: var(--accent2);">
+      <span class="hcard-icon">🚒</span>
+      <div class="hcard-label">Firefighter</div>
+      <div class="hcard-sub">Protecting the community, one call at a time</div>
+    </div>
+    <div class="hcard" style="--c: var(--accent3);">
+      <span class="hcard-icon">💪</span>
+      <div class="hcard-label">Gym Regular</div>
+      <div class="hcard-sub">Non-negotiable part of the weekly schedule</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<div id="about" class="section">
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Keeping all<br>the plates spinning.</h2>
+      <p>I'm a student at <strong>William Paterson University</strong> in Wayne, NJ — juggling academics with a schedule that most people would find exhausting. Somehow it all works.</p>
+      <p>When I'm not in class, you'll find me at the <strong>firehouse</strong>, clocking hours at one of my <strong>two jobs</strong>, or at the <em>gym</em> — which is basically my third office at this point.</p>
+      <p>It's a lot. But staying busy keeps me sharp, and every one of these things means something to me.</p>
+    </div>
+
+    <!-- Info panel replacing character illustration -->
+    <div class="reveal" style="display:flex; flex-direction:column; gap:1rem;">
+
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.5rem; display:flex; align-items:center; gap:1.2rem; transition: transform 0.2s; cursor:default;" onmouseenter="this.style.transform='translateY(-3px)'" onmouseleave="this.style.transform='none'">
+        <div style="width:48px;height:48px;border-radius:12px;background:rgba(232,97,42,0.12);border:1px solid rgba(232,97,42,0.2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">🚒</div>
+        <div>
+          <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;margin-bottom:0.2rem;">Firefighter</div>
+          <div style="font-size:0.82rem;color:var(--muted);">Trained, certified, and ready to respond</div>
+        </div>
+        <div style="margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;flex-shrink:0;"></div>
+      </div>
+
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.5rem; display:flex; align-items:center; gap:1.2rem; transition: transform 0.2s; cursor:default;" onmouseenter="this.style.transform='translateY(-3px)'" onmouseleave="this.style.transform='none'">
+        <div style="width:48px;height:48px;border-radius:12px;background:rgba(62,207,178,0.12);border:1px solid rgba(62,207,178,0.2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">🎓</div>
+        <div>
+          <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;margin-bottom:0.2rem;">WPU Student</div>
+          <div style="font-size:0.82rem;color:var(--muted);">William Paterson University · Wayne, NJ</div>
+        </div>
+        <div style="margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--accent2);animation:pulse 2s infinite;flex-shrink:0;"></div>
+      </div>
+
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.5rem; display:flex; align-items:center; gap:1.2rem; transition: transform 0.2s; cursor:default;" onmouseenter="this.style.transform='translateY(-3px)'" onmouseleave="this.style.transform='none'">
+        <div style="width:48px;height:48px;border-radius:12px;background:rgba(167,139,250,0.12);border:1px solid rgba(167,139,250,0.2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">💪</div>
+        <div>
+          <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;margin-bottom:0.2rem;">Gym Regular</div>
+          <div style="font-size:0.82rem;color:var(--muted);">5+ days a week, no exceptions</div>
+        </div>
+        <div style="margin-left:auto;width:8px;height:8px;border-radius:50%;background:#a78bfa;animation:pulse 2s infinite;flex-shrink:0;"></div>
+      </div>
+
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.5rem; display:flex; align-items:center; gap:1.2rem; transition: transform 0.2s; cursor:default;" onmouseenter="this.style.transform='translateY(-3px)'" onmouseleave="this.style.transform='none'">
+        <div style="width:48px;height:48px;border-radius:12px;background:rgba(245,200,66,0.12);border:1px solid rgba(245,200,66,0.2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">💼</div>
+        <div>
+          <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;margin-bottom:0.2rem;">Two Jobs</div>
+          <div style="font-size:0.82rem;color:var(--muted);">Dual employment, full commitment</div>
+        </div>
+        <div style="margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--accent3);animation:pulse 2s infinite;flex-shrink:0;"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat reveal">
+      <span class="stat-num" style="color:var(--accent);">2</span>
+      <span class="stat-label">Jobs</span>
+    </div>
+    <div class="stat reveal">
+      <span class="stat-num" style="color:var(--accent2);">1</span>
+      <span class="stat-label">University</span>
+    </div>
+    <div class="stat reveal">
+      <span class="stat-num" style="color:var(--accent3);">5+</span>
+      <span class="stat-label">Days/Week Gym</span>
+    </div>
+    <div class="stat reveal">
+      <span class="stat-num" style="color: #a78bfa;">0</span>
+      <span class="stat-label">Excuses Made</span>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT I DO -->
+<div id="life" class="section">
+  <div class="section-label reveal">What I Do</div>
+  <h2 class="section-title reveal">Four things,<br>all at once.</h2>
+  <div class="cards">
+
+    <!-- School -->
+    <div class="card reveal">
+      <div class="card-accent-bar" style="background: linear-gradient(90deg, var(--accent2), transparent);"></div>
+      <div class="card-num">01</div>
+      <div class="card-title">Student @ WPU</div>
+      <p class="card-text">Enrolled at William Paterson University in Wayne, NJ. Putting in the work in the classroom while managing a schedule that barely has room to breathe.</p>
+      <div class="card-illo">
+        <svg width="100%" height="80" viewBox="0 0 380 80" fill="none" preserveAspectRatio="xMidYMid meet">
+          <!-- campus sketch -->
+          <rect width="380" height="80" fill="#0c0f14"/>
+          <rect x="0" y="58" width="380" height="22" fill="#131820"/>
+          <!-- building 1 -->
+          <rect x="25" y="25" width="55" height="35" fill="#1e2a38"/>
+          <polygon points="25,25 52,10 80,25" fill="#263040"/>
+          <rect x="33" y="33" width="11" height="14" fill="#3ecfb2" opacity="0.35"/>
+          <rect x="52" y="33" width="11" height="14" fill="#3ecfb2" opacity="0.35"/>
+          <!-- building 2 -->
+          <rect x="120" y="30" width="70" height="30" fill="#1a2535"/>
+          <rect x="130" y="36" width="12" height="14" fill="#4ECDC4" opacity="0.3"/>
+          <rect x="150" y="36" width="12" height="14" fill="#4ECDC4" opacity="0.3"/>
+          <rect x="170" y="36" width="12" height="14" fill="#4ECDC4" opacity="0.3"/>
+          <!-- building 3 tall -->
+          <rect x="230" y="18" width="40" height="42" fill="#1e2a38"/>
+          <rect x="240" y="26" width="10" height="12" fill="#f5c842" opacity="0.3"/>
+          <rect x="257" y="26" width="10" height="12" fill="#f5c842" opacity="0.3"/>
+          <rect x="240" y="42" width="10" height="12" fill="#f5c842" opacity="0.3"/>
+          <rect x="257" y="42" width="10" height="12" fill="#f5c842" opacity="0.3"/>
+          <!-- trees -->
+          <circle cx="98" cy="52" r="12" fill="#1a3028" stroke="#2a4038" stroke-width="1"/>
+          <rect x="96" y="56" width="4" height="10" fill="#131820"/>
+          <circle cx="212" cy="55" r="9" fill="#1a3028" stroke="#2a4038" stroke-width="1"/>
+          <rect x="210" y="58" width="4" height="8" fill="#131820"/>
+          <!-- WPU sign -->
+          <rect x="310" y="52" width="52" height="18" rx="3" fill="#e8612a" opacity="0.8"/>
+          <text x="336" y="65" font-family="Arial" font-size="9" fill="white" text-anchor="middle" font-weight="bold" letter-spacing="1">WPU</text>
+          <!-- flag on tall building -->
+          <line x1="250" y1="18" x2="250" y2="8" stroke="white" stroke-width="1.5" opacity="0.4"/>
+          <polygon points="250,8 262,12 250,16" fill="#e8612a" opacity="0.7"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Firefighter -->
+    <div class="card reveal">
+      <div class="card-accent-bar" style="background: linear-gradient(90deg, var(--accent), transparent);"></div>
+      <div class="card-num">02</div>
+      <div class="card-title">Firefighter</div>
+      <p class="card-text">Trained and serving — responding to emergencies and protecting the community. The most demanding thing on this page, and the most meaningful.</p>
+      <div class="card-illo">
+        <svg width="100%" height="80" viewBox="0 0 380 80" fill="none" preserveAspectRatio="xMidYMid meet">
+          <rect width="380" height="80" fill="#0c0f14"/>
+          <rect y="58" width="380" height="22" fill="#131820"/>
+          <!-- road lines -->
+          <rect x="15" y="67" width="50" height="3" rx="1" fill="#1e2a38"/>
+          <rect x="80" y="67" width="50" height="3" rx="1" fill="#1e2a38"/>
+          <rect x="145" y="67" width="50" height="3" rx="1" fill="#1e2a38"/>
+          <rect x="210" y="67" width="50" height="3" rx="1" fill="#1e2a38"/>
+          <rect x="275" y="67" width="50" height="3" rx="1" fill="#1e2a38"/>
+          <rect x="340" y="67" width="40" height="3" rx="1" fill="#1e2a38"/>
+          <!-- firetruck -->
+          <rect x="35" y="30" width="190" height="30" rx="5" fill="#c04a18"/>
+          <rect x="195" y="22" width="65" height="38" rx="6" fill="#a03a10"/>
+          <rect x="203" y="27" width="48" height="22" rx="3" fill="#3ecfb2" opacity="0.4"/>
+          <!-- ladder -->
+          <line x1="37" y1="30" x2="37" y2="18" stroke="#f5c842" stroke-width="2.5" opacity="0.8"/>
+          <line x1="218" y1="30" x2="218" y2="18" stroke="#f5c842" stroke-width="2.5" opacity="0.8"/>
+          <line x1="37" y1="18" x2="218" y2="18" stroke="#f5c842" stroke-width="2.5" opacity="0.8"/>
+          <line x1="75" y1="18" x2="75" y2="30" stroke="#f5c842" stroke-width="1.5" opacity="0.6"/>
+          <line x1="115" y1="18" x2="115" y2="30" stroke="#f5c842" stroke-width="1.5" opacity="0.6"/>
+          <line x1="155" y1="18" x2="155" y2="30" stroke="#f5c842" stroke-width="1.5" opacity="0.6"/>
+          <!-- wheels -->
+          <circle cx="80" cy="61" r="13" fill="#0c0f14" stroke="#263040" stroke-width="2"/>
+          <circle cx="80" cy="61" r="7" fill="#131820"/>
+          <circle cx="175" cy="61" r="13" fill="#0c0f14" stroke="#263040" stroke-width="2"/>
+          <circle cx="175" cy="61" r="7" fill="#131820"/>
+          <circle cx="230" cy="61" r="13" fill="#0c0f14" stroke="#263040" stroke-width="2"/>
+          <circle cx="230" cy="61" r="7" fill="#131820"/>
+          <!-- siren -->
+          <rect x="115" y="22" width="36" height="10" rx="3" fill="#8b1a1a"/>
+          <circle cx="124" cy="22" r="4" fill="#f5c842" opacity="0.85"/>
+          <circle cx="142" cy="22" r="4" fill="#f5c842" opacity="0.85"/>
+          <!-- fire -->
+          <path d="M300 55 Q296 40 303 33 Q300 43 307 40 Q302 30 309 22 Q308 33 314 30 Q317 36 313 55 Z" fill="#e8612a" opacity="0.75"/>
+          <path d="M303 55 Q301 44 306 39 Q304 46 309 43 Q306 35 311 28 Q310 38 315 35 Q317 40 315 55 Z" fill="#f5c842" opacity="0.75"/>
+          <rect x="290" y="55" width="38" height="6" rx="2" fill="#1e2a38"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Gym -->
+    <div class="card reveal">
+      <div class="card-accent-bar" style="background: linear-gradient(90deg, #a78bfa, transparent);"></div>
+      <div class="card-num">03</div>
+      <div class="card-title">The Gym</div>
+      <p class="card-text">A consistent part of the week, no exceptions. The gym keeps the energy up and the mind sharp — which helps a lot when you're doing everything else on this list.</p>
+      <div class="card-illo">
+        <svg width="100%" height="80" viewBox="0 0 380 80" fill="none" preserveAspectRatio="xMidYMid meet">
+          <rect width="380" height="80" fill="#0c0f14"/>
+          <!-- floor -->
+          <rect x="0" y="62" width="380" height="18" fill="#131820"/>
+          <!-- big barbell -->
+          <rect x="60" y="36" width="260" height="10" rx="5" fill="#263040"/>
+          <!-- weight plates left -->
+          <rect x="45" y="26" width="18" height="30" rx="4" fill="#a78bfa" opacity="0.8"/>
+          <rect x="28" y="22" width="18" height="38" rx="4" fill="#9d4edd" opacity="0.75"/>
+          <rect x="12" y="18" width="16" height="46" rx="3" fill="#7c3aed" opacity="0.7"/>
+          <!-- weight plates right -->
+          <rect x="318" y="26" width="18" height="30" rx="4" fill="#a78bfa" opacity="0.8"/>
+          <rect x="336" y="22" width="18" height="38" rx="4" fill="#9d4edd" opacity="0.75"/>
+          <rect x="354" y="18" width="16" height="46" rx="3" fill="#7c3aed" opacity="0.7"/>
+          <!-- collars -->
+          <rect x="62" y="32" width="14" height="18" rx="3" fill="#374151"/>
+          <rect x="305" y="32" width="14" height="18" rx="3" fill="#374151"/>
+          <!-- rack posts -->
+          <rect x="145" y="10" width="8" height="52" rx="3" fill="#1e2a38"/>
+          <rect x="228" y="10" width="8" height="52" rx="3" fill="#1e2a38"/>
+          <!-- rack bar rests -->
+          <rect x="140" y="28" width="18" height="6" rx="2" fill="#263040"/>
+          <rect x="223" y="28" width="18" height="6" rx="2" fill="#263040"/>
+          <!-- progress line -->
+          <rect x="20" y="72" width="340" height="3" rx="1" fill="#1e2a38"/>
+          <rect x="20" y="72" width="265" height="3" rx="1" fill="#a78bfa" opacity="0.6"/>
+          <circle cx="285" cy="73" r="5" fill="#a78bfa"/>
+          <text x="310" y="76" font-size="9" font-family="Arial" fill="#a78bfa" opacity="0.7">78%</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Two jobs -->
+    <div class="card reveal">
+      <div class="card-accent-bar" style="background: linear-gradient(90deg, var(--accent3), transparent);"></div>
+      <div class="card-num">04</div>
+      <div class="card-title">Two Jobs</div>
+      <p class="card-text">Working two jobs at the same time — building experience, staying financially independent, and proving that a packed schedule is no excuse not to show up.</p>
+      <div class="card-illo">
+        <svg width="100%" height="80" viewBox="0 0 380 80" fill="none" preserveAspectRatio="xMidYMid meet">
+          <rect width="380" height="80" fill="#0c0f14"/>
+          <!-- desk 1 -->
+          <rect x="20" y="42" width="140" height="6" rx="3" fill="#1e2a38"/>
+          <rect x="30" y="48" width="8" height="20" rx="3" fill="#1e2a38"/>
+          <rect x="142" y="48" width="8" height="20" rx="3" fill="#1e2a38"/>
+          <!-- laptop 1 -->
+          <rect x="50" y="22" width="80" height="22" rx="4" fill="#263040"/>
+          <rect x="52" y="24" width="76" height="18" rx="3" fill="#131820"/>
+          <rect x="55" y="26" width="70" height="3" rx="1" fill="#3ecfb2" opacity="0.5"/>
+          <rect x="55" y="32" width="50" height="3" rx="1" fill="#3ecfb2" opacity="0.25"/>
+          <rect x="55" y="38" width="60" height="3" rx="1" fill="#3ecfb2" opacity="0.25"/>
+          <rect x="42" y="44" width="96" height="4" rx="2" fill="#1e2a38"/>
+          <!-- coffee 1 -->
+          <rect x="148" y="34" width="14" height="14" rx="3" fill="#e8612a" opacity="0.7"/>
+          <path d="M162 38 Q168 38 168 41 Q168 44 162 44" stroke="#e8612a" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
+          <!-- divider -->
+          <line x1="190" y1="10" x2="190" y2="70" stroke="#1e2a38" stroke-width="1" stroke-dasharray="4,4"/>
+          <!-- desk 2 -->
+          <rect x="220" y="42" width="140" height="6" rx="3" fill="#1e2a38"/>
+          <rect x="230" y="48" width="8" height="20" rx="3" fill="#1e2a38"/>
+          <rect x="342" y="48" width="8" height="20" rx="3" fill="#1e2a38"/>
+          <!-- laptop 2 -->
+          <rect x="250" y="22" width="80" height="22" rx="4" fill="#263040"/>
+          <rect x="252" y="24" width="76" height="18" rx="3" fill="#131820"/>
+          <rect x="255" y="26" width="70" height="3" rx="1" fill="#f5c842" opacity="0.5"/>
+          <rect x="255" y="32" width="55" height="3" rx="1" fill="#f5c842" opacity="0.25"/>
+          <rect x="255" y="38" width="45" height="3" rx="1" fill="#f5c842" opacity="0.25"/>
+          <rect x="242" y="44" width="96" height="4" rx="2" fill="#1e2a38"/>
+          <!-- notification dot -->
+          <circle cx="345" cy="22" r="6" fill="#e8612a"/>
+          <text x="345" y="26" font-size="7" fill="white" text-anchor="middle" font-weight="bold">3</text>
+          <!-- job labels -->
+          <text x="90" y="72" font-family="Arial" font-size="9" fill="rgba(255,255,255,0.2)" text-anchor="middle" letter-spacing="2">JOB #1</text>
+          <text x="290" y="72" font-family="Arial" font-size="9" fill="rgba(255,255,255,0.2)" text-anchor="middle" letter-spacing="2">JOB #2</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div style="background:var(--card); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div id="timeline" class="section">
+    <div class="section-label reveal">Journey</div>
+    <h2 class="section-title reveal">Where I'm at.</h2>
+    <div class="timeline">
+      <div class="titem reveal">
+        <div class="titem-year">Present</div>
+        <div class="titem-title">William Paterson University</div>
+        <p class="titem-text">Studying in Wayne, NJ. Showing up, putting in the work, and building toward a future that's worth all the early mornings.</p>
+      </div>
+      <div class="titem reveal">
+        <div class="titem-year">Active</div>
+        <div class="titem-title">Firefighter</div>
+        <p class="titem-text">Trained and serving the community. It demands a lot — physically and mentally — and I'm all in for it.</p>
+      </div>
+      <div class="titem reveal">
+        <div class="titem-year">Ongoing</div>
+        <div class="titem-title">Dual Employment</div>
+        <p class="titem-text">Holding down two jobs alongside everything else. A crash course in time management, consistency, and just figuring it out.</p>
+      </div>
+      <div class="titem reveal">
+        <div class="titem-year">Always</div>
+        <div class="titem-title">The Gym</div>
+        <p class="titem-text">A consistent habit that keeps everything else running. No matter how packed the week is, this stays on the schedule.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div id="projects" class="section">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3rem; flex-wrap:wrap; gap:1rem;">
+    <div>
+      <div class="section-label reveal">Projects</div>
+      <h2 class="section-title reveal" style="margin-bottom:0;">Things I've built.</h2>
+    </div>
+    <button id="add-project-btn" onclick="openModal()" style="background:var(--accent);color:white;border:none;border-radius:10px;padding:0.65rem 1.4rem;font-family:'Outfit',sans-serif;font-weight:600;font-size:0.9rem;cursor:pointer;transition:opacity 0.2s;" onmouseenter="this.style.opacity='0.85'" onmouseleave="this.style.opacity='1'">+ Add Project</button>
+  </div>
+  <div class="cards" id="projects-grid"></div>
+  <p id="projects-empty" style="color:var(--muted);font-size:0.95rem;text-align:center;padding:3rem 0;display:none;">No projects yet — hit <strong style="color:var(--text)">+ Add Project</strong> to add your first one.</p>
+</div>
+
+<!-- MODAL OVERLAY -->
+<div id="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);z-index:200;align-items:center;justify-content:center;">
+  <div style="background:#131820;border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:2.5rem;width:100%;max-width:500px;margin:1rem;position:relative;">
+    <h3 style="font-family:'Outfit',sans-serif;font-weight:700;font-size:1.3rem;margin-bottom:0.3rem;" id="modal-title">Add Project</h3>
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:2rem;">Only you can see the Add / Edit / Delete controls.</p>
+
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+      <div>
+        <label style="font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:0.4rem;">Project Name *</label>
+        <input id="f-name" type="text" placeholder="My Awesome Project" style="width:100%;background:#0c0f14;border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:0.7rem 1rem;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;outline:none;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'"/>
+      </div>
+      <div>
+        <label style="font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:0.4rem;">Description *</label>
+        <textarea id="f-desc" placeholder="What does it do? What did you use to build it?" rows="3" style="width:100%;background:#0c0f14;border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:0.7rem 1rem;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;outline:none;resize:vertical;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'"></textarea>
+      </div>
+      <div>
+        <label style="font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:0.4rem;">URL (optional)</label>
+        <input id="f-url" type="url" placeholder="https://yourproject.com" style="width:100%;background:#0c0f14;border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:0.7rem 1rem;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;outline:none;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'"/>
+      </div>
+      <div>
+        <label style="font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:0.4rem;">Tags (comma separated)</label>
+        <input id="f-tags" type="text" placeholder="HTML, CSS, JavaScript" style="width:100%;background:#0c0f14;border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:0.7rem 1rem;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;outline:none;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'"/>
+      </div>
+    </div>
+
+    <p id="modal-error" style="color:#f87171;font-size:0.82rem;margin-top:0.8rem;display:none;">Please fill in the required fields.</p>
+
+    <div style="display:flex;gap:0.8rem;margin-top:1.8rem;">
+      <button onclick="closeModal()" style="flex:1;background:transparent;border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:0.7rem;color:var(--muted);font-family:'Outfit',sans-serif;font-weight:600;font-size:0.9rem;cursor:pointer;" onmouseenter="this.style.borderColor='rgba(255,255,255,0.25)'" onmouseleave="this.style.borderColor='rgba(255,255,255,0.1)'">Cancel</button>
+      <button onclick="saveProject()" style="flex:2;background:var(--accent);border:none;border-radius:8px;padding:0.7rem;color:white;font-family:'Outfit',sans-serif;font-weight:700;font-size:0.9rem;cursor:pointer;" id="modal-save-btn">Save Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>Sam House — Wayne, NJ</div>
+  <div>Student · Firefighter · <span>Always in the gym</span></div>
+</footer>
+
+<script>
+// ── Scroll reveal ──
+const ro = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('on'), i * 90);
+      ro.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+// ── Projects ──
+const COLORS = [
+  { bar: 'var(--accent2)', tag: 'rgba(62,207,178,0.1)', tagBorder: 'rgba(62,207,178,0.2)', tagColor: 'var(--accent2)' },
+  { bar: 'var(--accent)',  tag: 'rgba(232,97,42,0.1)',  tagBorder: 'rgba(232,97,42,0.2)',  tagColor: 'var(--accent)'  },
+  { bar: 'var(--accent3)', tag: 'rgba(245,200,66,0.1)', tagBorder: 'rgba(245,200,66,0.2)', tagColor: 'var(--accent3)' },
+  { bar: '#a78bfa',        tag: 'rgba(167,139,250,0.1)',tagBorder: 'rgba(167,139,250,0.2)',tagColor: '#a78bfa'        },
+];
+
+let projects = JSON.parse(localStorage.getItem('sh_projects') || '[]');
+let editingId = null;
+
+function save() {
+  localStorage.setItem('sh_projects', JSON.stringify(projects));
+}
+
+function renderProjects() {
+  const grid = document.getElementById('projects-grid');
+  const empty = document.getElementById('projects-empty');
+  grid.innerHTML = '';
+
+  if (projects.length === 0) {
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  projects.forEach((p, i) => {
+    const c = COLORS[i % COLORS.length];
+    const num = String(i + 1).padStart(2, '0');
+    const tags = (p.tags || []).map(t =>
+      `<span style="background:${c.tag};color:${c.tagColor};border:1px solid ${c.tagBorder};border-radius:6px;padding:0.2rem 0.65rem;font-size:0.75rem;font-weight:500;">${t}</span>`
+    ).join('');
+
+    const visitBtn = p.url
+      ? `<a href="${p.url}" target="_blank" rel="noopener" style="font-size:0.78rem;color:var(--muted);text-decoration:none;font-weight:500;border:1px solid var(--border);border-radius:6px;padding:0.25rem 0.7rem;transition:all 0.2s;" onmouseenter="this.style.color='var(--text)';this.style.borderColor='rgba(255,255,255,0.25)'" onmouseleave="this.style.color='var(--muted)';this.style.borderColor='var(--border)'">Visit →</a>`
+      : '';
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.cssText = 'opacity:0;transform:translateY(20px);transition:opacity 0.5s ease,transform 0.5s ease,border-color 0.25s,transform 0.25s;';
+    card.innerHTML = `
+      <div class="card-accent-bar" style="background:linear-gradient(90deg,${c.bar},transparent);"></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;">
+        <div class="card-num">${num}</div>
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+          ${visitBtn}
+          <button onclick="editProject('${p.id}')" style="font-size:0.78rem;color:var(--muted);background:transparent;border:1px solid var(--border);border-radius:6px;padding:0.25rem 0.7rem;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.2s;" onmouseenter="this.style.color='var(--text)';this.style.borderColor='rgba(255,255,255,0.25)'" onmouseleave="this.style.color='var(--muted)';this.style.borderColor='var(--border)'">Edit</button>
+          <button onclick="deleteProject('${p.id}')" style="font-size:0.78rem;color:#f87171;background:transparent;border:1px solid rgba(248,113,113,0.2);border-radius:6px;padding:0.25rem 0.7rem;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.2s;" onmouseenter="this.style.background='rgba(248,113,113,0.1)'" onmouseleave="this.style.background='transparent'">✕</button>
+        </div>
+      </div>
+      <div class="card-title">${p.name}</div>
+      <p class="card-text">${p.desc}</p>
+      ${tags ? `<div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1.2rem;">${tags}</div>` : ''}
+    `;
+    card.addEventListener('mouseenter', () => { card.style.borderColor = 'rgba(232,97,42,0.3)'; card.style.transform = 'translateY(-3px)'; });
+    card.addEventListener('mouseleave', () => { card.style.borderColor = ''; card.style.transform = ''; });
+    grid.appendChild(card);
+    setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, i * 80);
+  });
+}
+
+function openModal(reset = true) {
+  if (reset) {
+    editingId = null;
+    document.getElementById('modal-title').textContent = 'Add Project';
+    document.getElementById('modal-save-btn').textContent = 'Save Project';
+    document.getElementById('f-name').value = '';
+    document.getElementById('f-desc').value = '';
+    document.getElementById('f-url').value = '';
+    document.getElementById('f-tags').value = '';
+  }
+  document.getElementById('modal-error').style.display = 'none';
+  const overlay = document.getElementById('modal-overlay');
+  overlay.style.display = 'flex';
+  setTimeout(() => { overlay.style.opacity = '1'; }, 10);
+  document.getElementById('f-name').focus();
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').style.display = 'none';
+  editingId = null;
+}
+
+function saveProject() {
+  const name = document.getElementById('f-name').value.trim();
+  const desc = document.getElementById('f-desc').value.trim();
+  const url  = document.getElementById('f-url').value.trim();
+  const tags = document.getElementById('f-tags').value.split(',').map(t => t.trim()).filter(Boolean);
+
+  if (!name || !desc) {
+    document.getElementById('modal-error').style.display = 'block';
+    return;
+  }
+
+  if (editingId) {
+    const idx = projects.findIndex(p => p.id === editingId);
+    if (idx > -1) projects[idx] = { ...projects[idx], name, desc, url, tags };
+  } else {
+    projects.push({ id: Date.now().toString(), name, desc, url, tags });
+  }
+
+  save();
+  renderProjects();
+  closeModal();
+}
+
+function editProject(id) {
+  const p = projects.find(p => p.id === id);
+  if (!p) return;
+  editingId = id;
+  document.getElementById('modal-title').textContent = 'Edit Project';
+  document.getElementById('modal-save-btn').textContent = 'Update Project';
+  document.getElementById('f-name').value = p.name;
+  document.getElementById('f-desc').value = p.desc;
+  document.getElementById('f-url').value = p.url || '';
+  document.getElementById('f-tags').value = (p.tags || []).join(', ');
+  openModal(false);
+}
+
+function deleteProject(id) {
+  if (!confirm('Delete this project?')) return;
+  projects = projects.filter(p => p.id !== id);
+  save();
+  renderProjects();
+}
+
+// Close modal on overlay click
+document.getElementById('modal-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Close on Escape
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+renderProjects();
+</script>
+</body>
+</html>
+
